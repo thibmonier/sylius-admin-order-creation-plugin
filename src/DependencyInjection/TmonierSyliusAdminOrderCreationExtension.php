@@ -47,7 +47,7 @@ final class TmonierSyliusAdminOrderCreationExtension extends AbstractResourceExt
         // this stage (e.g. restrict_drafts_to_owner: '%env(bool:...)%'), which boolean nodes reject.
         /** @var array{resources: array<string, array{classes: array{model: string}}>} $config */
         $config = $this->processConfiguration(new Configuration(), array_map(
-            static fn (array $config): array => array_intersect_key($config, ['resources' => true]),
+            static fn (mixed $config): array => array_intersect_key((array) $config, ['resources' => true]),
             $container->getExtensionConfig($this->getAlias()),
         ));
         foreach ($config['resources'] as $name => $resource) {
