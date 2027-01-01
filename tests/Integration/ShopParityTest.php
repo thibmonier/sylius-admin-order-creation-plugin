@@ -56,7 +56,7 @@ final class ShopParityTest extends WebTestCase
         $adminOrder = $this->placeAdminOrderLike('parity.admin@example.com', [$firstCode => 2, $secondCode => 1], 'PARITY');
 
         foreach (['getItemsTotal', 'getTaxTotal', 'getShippingTotal', 'getOrderPromotionTotal', 'getTotal', 'getState', 'getCheckoutState', 'getPaymentState', 'getShippingState', 'getCurrencyCode', 'getLocaleCode', 'isCreatedByGuest'] as $getter) {
-            self::assertSame($shopOrder->$getter(), $adminOrder->$getter(), $getter);
+            self::assertSame($shopOrder->{$getter}(), $adminOrder->{$getter}(), $getter);
         }
         self::assertNotSame(0, $adminOrder->getTaxTotal(), 'The comparison covers taxes.');
         $couponDiscount = 0;

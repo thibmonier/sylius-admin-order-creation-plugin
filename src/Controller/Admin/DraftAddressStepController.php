@@ -150,7 +150,7 @@ final class DraftAddressStepController extends AbstractController
     private function sameAddress(AddressInterface $first, AddressInterface $second): bool
     {
         foreach (['getFirstName', 'getLastName', 'getPhoneNumber', 'getCompany', 'getStreet', 'getCity', 'getPostcode', 'getCountryCode', 'getProvinceCode', 'getProvinceName'] as $getter) {
-            if ($first->$getter() !== $second->$getter()) {
+            if ($first->{$getter}() !== $second->{$getter}()) {
                 return false;
             }
         }
